@@ -4,6 +4,7 @@ import android.os.Bundle
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.viewModels
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
@@ -11,26 +12,13 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import com.custom.myapplication.analytic.contract.AnalyticsService
-import com.custom.myapplication.api.ApiClient
-import com.custom.myapplication.logger.Logger
 import com.custom.myapplication.ui.theme.MyApplicationTheme
 import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
 
-    @Inject
-    lateinit var logger: Logger
-
-    @Inject
-    lateinit var analyticsService: AnalyticsService
-
-    @Inject
-    lateinit var apiClient: ApiClient
-
-
+    val mainViewModel: MainViewModel by viewModels()
 
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -46,30 +34,30 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
-        analyticsService.trackEvent("MainActivity onCreate")
-        logger.log("MainActivity onCreate ")
-        apiClient.call("call/api")
+        mainViewModel.trackEvent("MainActivity onCreate")
+        mainViewModel.log("MainActivity onCreate ")
+        mainViewModel.call("call/api")
     }
 
     override fun onResume() {
         super.onResume()
-        logger.log("MainActivity onResume")
+        mainViewModel.log("MainActivity onResume")
     }
 
     override fun onPause() {
         super.onPause()
-        logger.log("MainActivity onPause")
+        mainViewModel.log("MainActivity onPause")
     }
 
     override fun onStop() {
         super.onStop()
-        logger.log("MainActivity onStop")
+        mainViewModel.log("MainActivity onStop")
 
     }
 
     override fun onDestroy() {
         super.onDestroy()
-        logger.log("MainActivity onDestroy")
+        mainViewModel.log("MainActivity onDestroy")
     }
 
 }
