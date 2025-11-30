@@ -11,9 +11,18 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.custom.myapplication.logger.Logger
 import com.custom.myapplication.ui.theme.MyApplicationTheme
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
+@AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+
+    @Inject
+    lateinit var logger: Logger
+
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
@@ -27,7 +36,30 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+        logger.log("MainActivity onCreate ")
     }
+
+    override fun onResume() {
+        super.onResume()
+        logger.log("MainActivity onResume")
+    }
+
+    override fun onPause() {
+        super.onPause()
+        logger.log("MainActivity onPause")
+    }
+
+    override fun onStop() {
+        super.onStop()
+        logger.log("MainActivity onStop")
+
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        logger.log("MainActivity onDestroy")
+    }
+
 }
 
 @Composable
