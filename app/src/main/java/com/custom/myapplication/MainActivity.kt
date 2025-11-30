@@ -12,6 +12,7 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import com.custom.myapplication.analytic.contract.AnalyticsService
+import com.custom.myapplication.api.ApiClient
 import com.custom.myapplication.logger.Logger
 import com.custom.myapplication.ui.theme.MyApplicationTheme
 import dagger.hilt.android.AndroidEntryPoint
@@ -25,6 +26,10 @@ class MainActivity : ComponentActivity() {
 
     @Inject
     lateinit var analyticsService: AnalyticsService
+
+    @Inject
+    lateinit var apiClient: ApiClient
+
 
 
 
@@ -43,6 +48,7 @@ class MainActivity : ComponentActivity() {
         }
         analyticsService.trackEvent("MainActivity onCreate")
         logger.log("MainActivity onCreate ")
+        apiClient.call("call/api")
     }
 
     override fun onResume() {
